@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "configuration_id": "stage5d_layered_guidance_v1",
+  "generation_method": "controlled_contextual_deterministic_generator",
+  "word_limits": {
+    "imagined_situation": 35,
+    "simple_lyric_meaning": 30,
+    "emotional_direction": 8,
+    "how_to_use": 30,
+    "why_it_works": 30
+  },
+  "short_vocalisations": [
+    "ah",
+    "aha",
+    "eh",
+    "hey",
+    "hm",
+    "hmm",
+    "la",
+    "na",
+    "oh",
+    "ooh",
+    "uh",
+    "whoa",
+    "woah",
+    "yeah"
+  ],
+  "technique_how_to_use": {
+    "straight_tone": "Keep {target} centred and easy with very little vibrato, then release the note naturally without making the throat rigid.",
+    "vibrato": "Hold {target} steadily first, then allow a small, even vibrato near the end without shaking the jaw or forcing the pulse.",
+    "delayed_vibrato": "Begin {target} with an easy steady pitch, then let natural vibrato enter only during the final part of the sustain.",
+    "breathy_tone": "Let a small amount of air soften {target} while keeping the words, pitch, and breath flow clear and easy.",
+    "gentle_balanced_onset": "Begin {target} gently with coordinated breath and tone, avoiding both a hard attack and an overly airy start.",
+    "clear_balanced_onset": "Place {target} promptly and clearly with balanced closure, using accurate timing rather than extra throat pressure.",
+    "crescendo": "Begin {target} softly and increase the volume gradually while keeping the pitch stable and the throat free from pressure.",
+    "decrescendo": "Begin {target} clearly, then reduce the volume gradually while maintaining breath support and an accurate pitch centre.",
+    "portamento_glide": "Connect the intended pitches through {target} smoothly, tracing one deliberate path instead of scooping past the destination note.",
+    "mixed_voice": "Use the selected mixed setup through {target} with moderate weight and clear resonance, without pushing the volume upward.",
+    "head_or_falsetto_dominant": "Keep {target} light and stable in the selected upper-register setup without forcing weight or assuming head voice and falsetto are identical."
+  },
+  "technique_emotional_effect": {
+    "straight_tone": "The steadier colour can make {target} feel restrained, direct, or emotionally guarded within this {direction} reading.",
+    "vibrato": "A late vibrato can let the controlled feeling in {target} begin to surface within this {direction} reading.",
+    "delayed_vibrato": "The change from steadiness to vibrato can suggest that the feeling in {target} is gradually becoming harder to contain.",
+    "breathy_tone": "The softened sound can make {target} feel more intimate, vulnerable, tired, or distant within this {direction} reading.",
+    "gentle_balanced_onset": "The gentle entrance can make {target} feel careful and personal without weakening the clarity of this {direction} reading.",
+    "clear_balanced_onset": "The clean entrance can give {target} immediacy and resolve while supporting this {direction} reading.",
+    "crescendo": "The growing volume can suggest that the feeling behind {target} is becoming harder to contain during this {direction} reading.",
+    "decrescendo": "The fading intensity can make {target} feel like a release, withdrawal, or private afterthought within this {direction} reading.",
+    "portamento_glide": "The connected movement can give {target} a sense of longing, hesitation, or emotional pull within this {direction} reading.",
+    "mixed_voice": "The connected vocal weight can make {target} sound more resolved and present while preserving this {direction} reading.",
+    "head_or_falsetto_dominant": "The lighter upper colour can make {target} feel distant, fragile, or searching within this {direction} reading."
+  }
+}

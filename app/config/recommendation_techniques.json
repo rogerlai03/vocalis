@@ -1,0 +1,390 @@
+{
+  "schema_version": 1,
+  "status": "stage5a_fixed_taxonomy_no_scoring",
+  "taxonomy_id": "vocalis_recommendation_techniques_v1",
+  "allowed_types": ["tone_quality", "onset", "register", "dynamic_shaping", "pitch_movement"],
+  "allowed_targets": ["phrase", "word", "syllable", "note"],
+  "evidence_levels": ["strong", "moderate", "weak", "expert-rule only"],
+  "global_constraints": {
+    "required_future_inputs": [
+      "lyric_quality", "lyric_emotion", "lyric_meaning", "salient_words",
+      "note_duration", "pitch_height", "tempo", "phrase_length",
+      "breathing_space", "user_range", "user_skill", "vocal_safety"
+    ],
+    "context_rule": "No emotion maps directly to one technique; every recommendation must pass musical, user and safety constraints.",
+    "lyric_gate_rule": "No recommendation is allowed when transcript_quality_status is unusable or recommendation_allowed is false.",
+    "range_rule": "Register and belt recommendations require a declared user range; never infer feasibility from the analysed singer's range.",
+    "safety_rule": "Stop for pain, burning, persistent hoarseness, loss of range or involuntary strain; the product does not diagnose vocal health.",
+    "register_rule": "Falsetto evidence may support head_or_falsetto_dominant, but head voice and falsetto are not treated as identical.",
+    "belt_rule": "Belt is an acoustic and coordinative strategy and is never mapped directly to chest voice.",
+    "explanation_rule": "Interpretation is one plausible reading, and the explanation may only verbalise a technique selected by the future engine."
+  },
+  "techniques": [
+    {
+      "internal_id": "straight_tone",
+      "user_facing_name": "Straight tone",
+      "short_definition": "A stable sung pitch with deliberately limited audible vibrato for part or all of a note.",
+      "type": "tone_quality",
+      "suitable_phrase_emotions": [
+        {"emotion": "sadness", "condition": "When restraint or emotional numbness is a plausible reading."},
+        {"emotion": "confidence", "condition": "When textual clarity and directness matter more than warmth."},
+        {"emotion": "neutral_or_ambiguous", "condition": "When the phrase should remain observational rather than emotionally loaded."}
+      ],
+      "risky_emotional_uses": [
+        {"emotion": "tenderness", "condition": "A long unvaried tone may sound detached when warmth is intended."},
+        {"emotion": "joy", "condition": "Extended straight tone can suppress buoyancy on a climactic sustained note."}
+      ],
+      "valence_arousal_tendencies": {"valence_range": [0.0, 1.0], "arousal_range": [0.0, 0.75], "guidance": "Broadly usable; strongest effect is restraint rather than a fixed emotion."},
+      "minimum_useful_note_duration_s": 0.2,
+      "suitable_pitch_range_conditions": {"user_range_required": false, "relative_pitch_zones": ["low", "middle", "upper"], "conditions": "Pitch must be comfortably sustainable without suppressing natural vibrato through tension."},
+      "suitable_phrase_conditions": ["Clear pitch centre", "Stable breath plan", "Useful on selected words or the opening portion of a sustained note"],
+      "suitable_targets": ["phrase", "word", "syllable", "note"],
+      "skill_suitability": {"beginner": "allowed", "intermediate": "allowed", "advanced": "allowed"},
+      "vocal_safety_considerations": ["Limit duration if straightness is being created by throat or jaw tension.", "Allow natural vibrato rather than forcing a rigid pitch."],
+      "contraindications": ["Visible or felt constriction", "Pitch instability caused by insufficient breath support"],
+      "compatible_techniques": ["delayed_vibrato", "breathy_tone", "crescendo", "decrescendo"],
+      "conflicting_techniques": ["vibrato"],
+      "current_model_support": {"detectable": true, "model_label": "straight_tone", "scope": "phrase-level experimental", "limitations": "VocalSet clip labels do not prove precise word-level boundaries in commercial songs."},
+      "dataset_support": {"VocalSet": {"present": true, "label": "straight"}, "GTSinger": {"present": false, "label": null}, "CCMUSIC": {"present": false, "label": null}},
+      "evidence_level": "strong",
+      "explanation_template_guidance": {"feeling": "Describe restraint or directness, not absence of emotion.", "image": "Use stillness, a held gaze or a clear line.", "try": "Name the target and ask for an easy stable pitch without rigidity.", "why": "Connect clarity or restraint to the lyric and note duration."}
+    },
+    {
+      "internal_id": "vibrato",
+      "user_facing_name": "Vibrato",
+      "short_definition": "A regular, natural pitch modulation on a sufficiently sustained sung note.",
+      "type": "tone_quality",
+      "suitable_phrase_emotions": [
+        {"emotion": "tenderness", "condition": "On sustained words where warmth is feasible."},
+        {"emotion": "joy", "condition": "At a release or arrival rather than every short note."},
+        {"emotion": "sadness", "condition": "When the lyric supports warmth or ache rather than emotional numbness."}
+      ],
+      "risky_emotional_uses": [
+        {"emotion": "fear", "condition": "Wide vibrato may undermine intentional fragility or speech-like tension."},
+        {"emotion": "anger", "condition": "Constant vibrato can reduce textual bite on short high-arousal words."}
+      ],
+      "valence_arousal_tendencies": {"valence_range": [0.0, 1.0], "arousal_range": [0.2, 0.9], "guidance": "Adds warmth or release; rate and extent are not prescribed by emotion alone."},
+      "minimum_useful_note_duration_s": 0.6,
+      "suitable_pitch_range_conditions": {"user_range_required": false, "relative_pitch_zones": ["low", "middle", "upper"], "conditions": "The note must be sustained comfortably with a stable centre."},
+      "suitable_phrase_conditions": ["Sustained note", "No rapid following consonant", "Breath budget supports the full duration"],
+      "suitable_targets": ["word", "syllable", "note"],
+      "skill_suitability": {"beginner": "coach_recommended", "intermediate": "allowed", "advanced": "allowed"},
+      "vocal_safety_considerations": ["Do not manufacture vibrato by shaking the jaw, larynx or abdomen.", "Prefer an easy sustained tone; forced oscillation is not the target."],
+      "contraindications": ["Note shorter than the useful duration", "Unstable pitch or breath pressure", "Pain or involuntary wobble"],
+      "compatible_techniques": ["delayed_vibrato", "breathy_tone", "crescendo", "decrescendo", "mixed_voice", "head_or_falsetto_dominant"],
+      "conflicting_techniques": ["straight_tone"],
+      "current_model_support": {"detectable": true, "model_label": "vibrato", "scope": "phrase-level experimental", "limitations": "The model detects presence, not healthy production, rate, extent or exact onset."},
+      "dataset_support": {"VocalSet": {"present": true, "label": "vibrato"}, "GTSinger": {"present": true, "label": "vibrato_tech"}, "CCMUSIC": {"present": false, "label": null}},
+      "evidence_level": "strong",
+      "explanation_template_guidance": {"feeling": "Describe warmth, release or ache conditionally.", "image": "Use a gentle ripple after a steady centre.", "try": "Specify one sustained vowel and invite natural vibrato without shaking.", "why": "Refer to note length, breath capacity and lyrical arrival."}
+    },
+    {
+      "internal_id": "delayed_vibrato",
+      "user_facing_name": "Delayed vibrato",
+      "short_definition": "Begin a long note with straight tone, then allow natural vibrato near its release.",
+      "type": "tone_quality",
+      "suitable_phrase_emotions": [
+        {"emotion": "hope", "condition": "When a phrase moves from uncertainty toward release."},
+        {"emotion": "regret", "condition": "When restraint can open into ache on a long word."},
+        {"emotion": "tenderness", "condition": "When intimacy should grow without beginning breathily."}
+      ],
+      "risky_emotional_uses": [
+        {"emotion": "anger", "condition": "The delayed release may weaken an immediate assertive attack."},
+        {"emotion": "fear", "condition": "A polished release can conflict with deliberately unresolved fragility."}
+      ],
+      "valence_arousal_tendencies": {"valence_range": [0.0, 1.0], "arousal_range": [0.15, 0.8], "guidance": "Useful for emotional change within one long note, not a fixed valence."},
+      "minimum_useful_note_duration_s": 1.2,
+      "suitable_pitch_range_conditions": {"user_range_required": false, "relative_pitch_zones": ["low", "middle", "upper"], "conditions": "Long, comfortable note with time for distinct straight and vibrato phases."},
+      "suitable_phrase_conditions": ["Long terminal or salient note", "Clear breath budget", "A plausible emotional turning point within the word"],
+      "suitable_targets": ["word", "syllable", "note"],
+      "skill_suitability": {"beginner": "coach_recommended", "intermediate": "allowed", "advanced": "allowed"},
+      "vocal_safety_considerations": ["Do not hold the first phase rigidly.", "The vibrato phase should emerge without jaw or abdominal shaking."],
+      "contraindications": ["Short note", "Melisma without a stable sustained portion", "Insufficient breath"],
+      "compatible_techniques": ["straight_tone", "vibrato", "crescendo", "decrescendo"],
+      "conflicting_techniques": [],
+      "current_model_support": {"detectable": false, "model_label": null, "scope": "not directly detected", "limitations": "Current models can detect component straight-tone and vibrato evidence but not the transition timing reliably."},
+      "dataset_support": {"VocalSet": {"present": false, "label": null}, "GTSinger": {"present": false, "label": null}, "CCMUSIC": {"present": false, "label": null}},
+      "evidence_level": "expert-rule only",
+      "explanation_template_guidance": {"feeling": "Describe a gradual emotional opening.", "image": "Use still water beginning to ripple.", "try": "Give the exact word and delay vibrato until the final portion.", "why": "Cite sufficient duration and a contextual emotional turn."}
+    },
+    {
+      "internal_id": "breathy_tone",
+      "user_facing_name": "Breathy tone",
+      "short_definition": "A deliberately airy tone quality created with audible airflow while maintaining easy phonation.",
+      "type": "tone_quality",
+      "suitable_phrase_emotions": [
+        {"emotion": "tenderness", "condition": "For intimate, low-to-moderate intensity text in a comfortable range."},
+        {"emotion": "loneliness", "condition": "When distance or vulnerability is a plausible reading and projection demands are low."},
+        {"emotion": "sadness", "condition": "On selected words where fragility fits better than a whole-song effect."}
+      ],
+      "risky_emotional_uses": [
+        {"emotion": "anger", "condition": "Airiness may remove needed clarity and intensity."},
+        {"emotion": "confidence", "condition": "It can weaken a direct statement unless contrast is intended."}
+      ],
+      "valence_arousal_tendencies": {"valence_range": [0.0, 0.8], "arousal_range": [0.0, 0.6], "guidance": "Often reads intimate or vulnerable, but must be selected from meaning and acoustics, not sadness alone."},
+      "minimum_useful_note_duration_s": 0.25,
+      "suitable_pitch_range_conditions": {"user_range_required": true, "relative_pitch_zones": ["low", "middle"], "conditions": "Prefer a comfortable zone; avoid recommending sustained airiness at range extremes."},
+      "suitable_phrase_conditions": ["Low projection demand", "Available breath", "Selective word or short phrase", "Clear consonants remain possible"],
+      "suitable_targets": ["phrase", "word", "syllable", "note"],
+      "skill_suitability": {"beginner": "coach_recommended", "intermediate": "allowed", "advanced": "allowed"},
+      "vocal_safety_considerations": ["Use sparingly because high airflow can increase dryness and breath demand.", "Return to clear easy phonation if the tone becomes effortful."],
+      "contraindications": ["Breathlessness", "Dry or irritated throat", "Long high phrase", "Need for strong unamplified projection"],
+      "compatible_techniques": ["straight_tone", "delayed_vibrato", "gentle_balanced_onset", "decrescendo", "head_or_falsetto_dominant"],
+      "conflicting_techniques": ["clear_balanced_onset", "belt"],
+      "current_model_support": {"detectable": true, "model_label": "breathy", "scope": "phrase-level experimental", "limitations": "Detection does not measure airflow safety or distinguish intentional airiness from separation artifacts."},
+      "dataset_support": {"VocalSet": {"present": true, "label": "breathy"}, "GTSinger": {"present": true, "label": "breathy_tech"}, "CCMUSIC": {"present": false, "label": null}},
+      "evidence_level": "strong",
+      "explanation_template_guidance": {"feeling": "Use vulnerability or intimacy only when context supports it.", "image": "Use warm breath on glass, not a leaking whisper.", "try": "Specify a short target and easy airflow without sacrificing pitch.", "why": "Mention meaning, range, projection and breath feasibility."}
+    },
+    {
+      "internal_id": "gentle_balanced_onset",
+      "user_facing_name": "Gentle balanced onset",
+      "short_definition": "Begin the vowel cleanly and gently, avoiding both a hard glottal attack and excessive breath leakage.",
+      "type": "onset",
+      "suitable_phrase_emotions": [
+        {"emotion": "tenderness", "condition": "When intimacy needs clarity without force."},
+        {"emotion": "fear", "condition": "When vulnerability is plausible but the pitch still needs a stable start."},
+        {"emotion": "regret", "condition": "For reflective salient words in a comfortable range."}
+      ],
+      "risky_emotional_uses": [
+        {"emotion": "anger", "condition": "May sound under-assertive where a clear consonant-led attack is required."},
+        {"emotion": "confidence", "condition": "Can soften a statement that should remain direct."}
+      ],
+      "valence_arousal_tendencies": {"valence_range": [0.0, 1.0], "arousal_range": [0.0, 0.65], "guidance": "A low-impact onset option; emotional use remains contextual."},
+      "minimum_useful_note_duration_s": 0.08,
+      "suitable_pitch_range_conditions": {"user_range_required": true, "relative_pitch_zones": ["low", "middle", "upper"], "conditions": "Target pitch must be comfortable enough to begin without breath holding or scooping."},
+      "suitable_phrase_conditions": ["Vowel-led or gently consonant-led word", "Adequate pre-phonatory breath", "No need for percussive articulation"],
+      "suitable_targets": ["word", "syllable", "note"],
+      "skill_suitability": {"beginner": "allowed", "intermediate": "allowed", "advanced": "allowed"},
+      "vocal_safety_considerations": ["Gentle does not mean whispered or unsupported.", "Avoid breath holding before phonation."],
+      "contraindications": ["Unstable breath onset", "Pitch outside declared comfortable range"],
+      "compatible_techniques": ["breathy_tone", "straight_tone", "decrescendo", "head_or_falsetto_dominant"],
+      "conflicting_techniques": ["clear_balanced_onset"],
+      "current_model_support": {"detectable": false, "model_label": null, "scope": "not directly detected", "limitations": "The nine-class model has no onset head and alignment resolution does not prove onset coordination."},
+      "dataset_support": {"VocalSet": {"present": false, "label": null}, "GTSinger": {"present": false, "label": null}, "CCMUSIC": {"present": false, "label": null}},
+      "evidence_level": "expert-rule only",
+      "explanation_template_guidance": {"feeling": "Describe gentleness without equating it with sadness.", "image": "Use setting a feather onto the note.", "try": "Name one onset and request clean easy contact without a breathy leak.", "why": "Connect articulation, lyric intimacy and comfortable pitch."}
+    },
+    {
+      "internal_id": "clear_balanced_onset",
+      "user_facing_name": "Clear balanced onset",
+      "short_definition": "Begin the vowel promptly and clearly with balanced closure, not a pressed or explosive glottal attack.",
+      "type": "onset",
+      "suitable_phrase_emotions": [
+        {"emotion": "confidence", "condition": "When a salient word needs immediate clarity."},
+        {"emotion": "anger", "condition": "Only when intensity is musically feasible and closure remains unpressed."},
+        {"emotion": "hope", "condition": "At a clear lyrical declaration or turning point."}
+      ],
+      "risky_emotional_uses": [
+        {"emotion": "tenderness", "condition": "Too much attack can undermine intimacy."},
+        {"emotion": "fear", "condition": "A decisive onset may remove deliberate hesitation."}
+      ],
+      "valence_arousal_tendencies": {"valence_range": [0.0, 1.0], "arousal_range": [0.3, 1.0], "guidance": "Supports clarity and immediacy, never permission for a hard attack."},
+      "minimum_useful_note_duration_s": 0.08,
+      "suitable_pitch_range_conditions": {"user_range_required": true, "relative_pitch_zones": ["low", "middle", "upper"], "conditions": "Use only on a pitch the user can initiate cleanly without pushing."},
+      "suitable_phrase_conditions": ["Salient word", "Clear rhythmic entrance", "Adequate preparation time", "No evidence of strain"],
+      "suitable_targets": ["word", "syllable", "note"],
+      "skill_suitability": {"beginner": "coach_recommended", "intermediate": "allowed", "advanced": "allowed"},
+      "vocal_safety_considerations": ["Firm is deliberately renamed clear balanced onset to exclude glottal attack.", "Use clarity from timing and articulation, not throat pressure."],
+      "contraindications": ["Pressed phonation", "Throat impact sensation", "Pitch beyond comfortable range", "Repeated high-force attacks"],
+      "compatible_techniques": ["straight_tone", "crescendo", "mixed_voice"],
+      "conflicting_techniques": ["gentle_balanced_onset", "breathy_tone"],
+      "current_model_support": {"detectable": false, "model_label": null, "scope": "not directly detected", "limitations": "Current models do not classify onset balance or pressure."},
+      "dataset_support": {"VocalSet": {"present": false, "label": null}, "GTSinger": {"present": false, "label": null}, "CCMUSIC": {"present": false, "label": null}},
+      "evidence_level": "expert-rule only",
+      "explanation_template_guidance": {"feeling": "Describe directness, resolve or urgency conditionally.", "image": "Use placing the word cleanly on a point.", "try": "Request a prompt clean start and explicitly prohibit a hard throat attack.", "why": "Cite rhythmic clarity, salience and safe pitch feasibility."}
+    },
+    {
+      "internal_id": "crescendo",
+      "user_facing_name": "Crescendo",
+      "short_definition": "Increase vocal intensity gradually across a note or phrase without forcing pitch or pressure.",
+      "type": "dynamic_shaping",
+      "suitable_phrase_emotions": [
+        {"emotion": "hope", "condition": "When the lyric builds toward possibility or resolve."},
+        {"emotion": "anger", "condition": "When escalation is a plausible reading and range permits safe growth."},
+        {"emotion": "joy", "condition": "During a musical arrival or expanding refrain."}
+      ],
+      "risky_emotional_uses": [
+        {"emotion": "sadness", "condition": "Can overstate a restrained or numb reading."},
+        {"emotion": "tenderness", "condition": "May overpower intimate text or accompaniment."}
+      ],
+      "valence_arousal_tendencies": {"valence_range": [0.0, 1.0], "arousal_range": [0.25, 1.0], "guidance": "Primarily increases arousal; direction must follow phrase meaning and musical structure."},
+      "minimum_useful_note_duration_s": 0.75,
+      "suitable_pitch_range_conditions": {"user_range_required": true, "relative_pitch_zones": ["low", "middle", "upper"], "conditions": "Growth must remain within the user's sustainable dynamic range, especially high in the voice."},
+      "suitable_phrase_conditions": ["Enough duration for audible change", "Breath budget", "No immediate high-demand phrase after the target", "Arrangement allows dynamic growth"],
+      "suitable_targets": ["phrase", "word", "syllable", "note"],
+      "skill_suitability": {"beginner": "allowed", "intermediate": "allowed", "advanced": "allowed"},
+      "vocal_safety_considerations": ["Increase resonance and breath-energy coordination, not throat pressure.", "Cap growth before strain or pitch spread."],
+      "contraindications": ["Insufficient breath", "Already maximal intensity", "Range-edge note", "Pain or pressed tone"],
+      "compatible_techniques": ["straight_tone", "vibrato", "delayed_vibrato", "clear_balanced_onset", "mixed_voice"],
+      "conflicting_techniques": ["decrescendo"],
+      "current_model_support": {"detectable": false, "model_label": null, "scope": "measurable acoustically but not classified by the current model", "limitations": "Future feasibility may use loudness contours; no dataset label currently validates recommendation quality."},
+      "dataset_support": {"VocalSet": {"present": false, "label": null}, "GTSinger": {"present": false, "label": null}, "CCMUSIC": {"present": false, "label": null}},
+      "evidence_level": "expert-rule only",
+      "explanation_template_guidance": {"feeling": "Describe building resolve or urgency as a plausible reading.", "image": "Use a horizon brightening or a wave rising.", "try": "Specify start and end intensity without telling the singer to push.", "why": "Cite duration, phrase direction, range and available breath."}
+    },
+    {
+      "internal_id": "decrescendo",
+      "user_facing_name": "Decrescendo",
+      "short_definition": "Reduce vocal intensity gradually across a note or phrase while preserving pitch and support.",
+      "type": "dynamic_shaping",
+      "suitable_phrase_emotions": [
+        {"emotion": "sadness", "condition": "When the phrase withdraws or releases rather than builds."},
+        {"emotion": "tenderness", "condition": "At an intimate resolution with sufficient note length."},
+        {"emotion": "regret", "condition": "When a salient word plausibly fades into reflection."}
+      ],
+      "risky_emotional_uses": [
+        {"emotion": "anger", "condition": "May weaken a climax unless withdrawal is the intended contrast."},
+        {"emotion": "confidence", "condition": "Can make a declaration sound uncertain when no contrast is intended."}
+      ],
+      "valence_arousal_tendencies": {"valence_range": [0.0, 1.0], "arousal_range": [0.0, 0.75], "guidance": "Usually lowers perceived arousal; meaning and cadence determine appropriateness."},
+      "minimum_useful_note_duration_s": 0.75,
+      "suitable_pitch_range_conditions": {"user_range_required": true, "relative_pitch_zones": ["low", "middle", "upper"], "conditions": "The final intensity must remain phonated and stable within the user's range."},
+      "suitable_phrase_conditions": ["Audible duration for taper", "Stable final vowel", "Breath remains coordinated", "Musical cadence or withdrawal"],
+      "suitable_targets": ["phrase", "word", "syllable", "note"],
+      "skill_suitability": {"beginner": "allowed", "intermediate": "allowed", "advanced": "allowed"},
+      "vocal_safety_considerations": ["Do not collapse breath support or let the tone become squeezed as volume falls.", "Stop the taper before phonation becomes unstable."],
+      "contraindications": ["Very short note", "Unstable soft phonation", "Need for continued projection"],
+      "compatible_techniques": ["straight_tone", "vibrato", "delayed_vibrato", "breathy_tone", "gentle_balanced_onset", "head_or_falsetto_dominant"],
+      "conflicting_techniques": ["crescendo"],
+      "current_model_support": {"detectable": false, "model_label": null, "scope": "measurable acoustically but not classified by the current model", "limitations": "Future feasibility may use loudness contours; no current training label exists."},
+      "dataset_support": {"VocalSet": {"present": false, "label": null}, "GTSinger": {"present": false, "label": null}, "CCMUSIC": {"present": false, "label": null}},
+      "evidence_level": "expert-rule only",
+      "explanation_template_guidance": {"feeling": "Describe release, withdrawal or intimacy conditionally.", "image": "Use a light receding or a word settling.", "try": "Specify a supported taper and preserve the vowel and pitch.", "why": "Cite cadence, duration, breath and the plausible lyrical withdrawal."}
+    },
+    {
+      "internal_id": "portamento_glide",
+      "user_facing_name": "Portamento / controlled glide",
+      "short_definition": "Connect two intended pitches with a deliberate audible slide rather than an accidental scoop.",
+      "type": "pitch_movement",
+      "suitable_phrase_emotions": [
+        {"emotion": "tenderness", "condition": "On a salient connection where legato intimacy is plausible."},
+        {"emotion": "regret", "condition": "When a controlled downward or resolving connection supports reflection."},
+        {"emotion": "hope", "condition": "When an upward connection supports reaching or arrival."}
+      ],
+      "risky_emotional_uses": [
+        {"emotion": "confidence", "condition": "Frequent scooping can reduce precision and directness."},
+        {"emotion": "anger", "condition": "A slow glide may soften rhythmic urgency."}
+      ],
+      "valence_arousal_tendencies": {"valence_range": [0.0, 1.0], "arousal_range": [0.1, 0.85], "guidance": "Direction and speed matter more than fixed valence; use selectively."},
+      "minimum_useful_note_duration_s": 0.25,
+      "suitable_pitch_range_conditions": {"user_range_required": true, "relative_pitch_zones": ["low", "middle", "upper"], "conditions": "Both endpoint pitches and the path between them must remain comfortable."},
+      "suitable_phrase_conditions": ["Two known target pitches", "Legato connection", "Enough time for a deliberate path", "No conflict with rapid consonants"],
+      "suitable_targets": ["word", "syllable", "note"],
+      "skill_suitability": {"beginner": "coach_recommended", "intermediate": "allowed", "advanced": "allowed"},
+      "vocal_safety_considerations": ["Do not drag chest weight or force registration through the glide.", "Keep both endpoints accurate and easy."],
+      "contraindications": ["Unknown endpoint pitch", "Large interval across an unsafe range transition", "Fast text requiring clean articulation"],
+      "compatible_techniques": ["breathy_tone", "vibrato", "mixed_voice", "head_or_falsetto_dominant"],
+      "conflicting_techniques": [],
+      "current_model_support": {"detectable": true, "model_label": "glissando", "scope": "phrase-level experimental", "limitations": "GTSinger labels glissando; the recommendation term is narrowed to a controlled portamento-like connection and requires note endpoints."},
+      "dataset_support": {"VocalSet": {"present": false, "label": null}, "GTSinger": {"present": true, "label": "glissando_tech"}, "CCMUSIC": {"present": false, "label": null}},
+      "evidence_level": "moderate",
+      "explanation_template_guidance": {"feeling": "Describe reaching, release or connection only as a plausible reading.", "image": "Use tracing a smooth path between two lights.", "try": "Name both pitches or syllables and request one deliberate glide.", "why": "Cite interval, time, lyric salience and range feasibility."}
+    },
+    {
+      "internal_id": "mixed_voice",
+      "user_facing_name": "Mixed voice",
+      "short_definition": "A coordinated register strategy balancing qualities associated with lower and upper mechanisms for efficient intensity or connection.",
+      "type": "register",
+      "suitable_phrase_emotions": [
+        {"emotion": "confidence", "condition": "For an upper or climactic statement within the user's trained range."},
+        {"emotion": "hope", "condition": "When a phrase rises toward resolve without requiring belt intensity."},
+        {"emotion": "joy", "condition": "For energetic upper phrases where a connected quality is feasible."}
+      ],
+      "risky_emotional_uses": [
+        {"emotion": "tenderness", "condition": "An overly weighty mix may overpower intimate text."},
+        {"emotion": "sadness", "condition": "High intensity can conflict with restrained grief unless used as a climax."}
+      ],
+      "valence_arousal_tendencies": {"valence_range": [0.0, 1.0], "arousal_range": [0.35, 1.0], "guidance": "Supports connection and intensity; it is not an emotion label."},
+      "minimum_useful_note_duration_s": 0.25,
+      "suitable_pitch_range_conditions": {"user_range_required": true, "relative_pitch_zones": ["middle", "upper"], "conditions": "Require declared tessitura, comfortable upper limit and previous register training."},
+      "suitable_phrase_conditions": ["Upper or bridging phrase", "Sufficient breath and recovery", "No production strain", "User has demonstrated mixed coordination"],
+      "suitable_targets": ["phrase", "word", "syllable", "note"],
+      "skill_suitability": {"beginner": "coach_recommended", "intermediate": "coach_recommended", "advanced": "allowed"},
+      "vocal_safety_considerations": ["Do not define mix as simply singing louder or dragging chest upward.", "Recommend only within a declared comfortable range and skill profile."],
+      "contraindications": ["Unknown user range", "Pressed upper notes", "Fatigue", "No prior mixed-voice training"],
+      "compatible_techniques": ["vibrato", "crescendo", "clear_balanced_onset", "portamento_glide"],
+      "conflicting_techniques": ["head_or_falsetto_dominant"],
+      "current_model_support": {"detectable": true, "model_label": "mixed_voice", "scope": "phrase-level experimental", "limitations": "GTSinger evidence exists, but commercial-song register predictions remain conservative and often uncertain."},
+      "dataset_support": {"VocalSet": {"present": false, "label": null}, "GTSinger": {"present": true, "label": "mix_tech"}, "CCMUSIC": {"present": false, "label": null}},
+      "evidence_level": "moderate",
+      "explanation_template_guidance": {"feeling": "Describe connected resolve or intensity, not a guaranteed emotional effect.", "image": "Use a bridge rather than pushing a heavy sound uphill.", "try": "Specify a comfortable target and connected moderate intensity.", "why": "Cite tessitura, user skill, phrase climax and recovery time."}
+    },
+    {
+      "internal_id": "head_or_falsetto_dominant",
+      "user_facing_name": "Head- or falsetto-dominant quality",
+      "short_definition": "A lighter upper-register recommendation category that keeps true head voice and falsetto conceptually distinct.",
+      "type": "register",
+      "suitable_phrase_emotions": [
+        {"emotion": "tenderness", "condition": "For a light upper phrase in the user's comfortable range."},
+        {"emotion": "loneliness", "condition": "When distance or fragility is a plausible reading."},
+        {"emotion": "hope", "condition": "For an upward-reaching phrase where reduced weight is feasible."}
+      ],
+      "risky_emotional_uses": [
+        {"emotion": "anger", "condition": "A light quality may remove required weight or bite."},
+        {"emotion": "confidence", "condition": "Can sound intentionally vulnerable rather than declarative."}
+      ],
+      "valence_arousal_tendencies": {"valence_range": [0.0, 1.0], "arousal_range": [0.0, 0.8], "guidance": "Often reads light, distant or vulnerable, but meaning and coordination determine the effect."},
+      "minimum_useful_note_duration_s": 0.25,
+      "suitable_pitch_range_conditions": {"user_range_required": true, "relative_pitch_zones": ["middle", "upper"], "conditions": "Require a declared comfortable upper range; do not use falsetto evidence as proof of true head voice."},
+      "suitable_phrase_conditions": ["Upper phrase", "Light dynamic is feasible", "Sufficient breath", "No demand for belt-like projection"],
+      "suitable_targets": ["phrase", "word", "syllable", "note"],
+      "skill_suitability": {"beginner": "coach_recommended", "intermediate": "allowed", "advanced": "allowed"},
+      "vocal_safety_considerations": ["Head voice and falsetto are not interchangeable labels.", "Avoid excessive airflow, squeeze or forcing an upper pitch."],
+      "contraindications": ["Unknown user range", "Unstable or squeezed upper register", "Strong unamplified projection requirement"],
+      "compatible_techniques": ["breathy_tone", "vibrato", "gentle_balanced_onset", "decrescendo", "portamento_glide"],
+      "conflicting_techniques": ["mixed_voice", "belt"],
+      "current_model_support": {"detectable": true, "model_label": "falsetto", "scope": "phrase-level experimental evidence", "limitations": "The current data is stronger for falsetto than true head voice; output must retain this limitation."},
+      "dataset_support": {"VocalSet": {"present": false, "label": null}, "GTSinger": {"present": true, "label": "falsetto_tech"}, "CCMUSIC": {"present": true, "label": "falsetto"}},
+      "evidence_level": "moderate",
+      "explanation_template_guidance": {"feeling": "Describe lightness, distance or vulnerability as one reading.", "image": "Use sound floating above rather than being pushed upward.", "try": "Ask for a light comfortable upper quality without naming head and falsetto as identical.", "why": "Cite range, dynamic, lyric context and the register-label limitation."}
+    },
+    {
+      "internal_id": "belt",
+      "user_facing_name": "Belt",
+      "short_definition": "A high-intensity, speech-like singing strategy requiring trained coordination, suitable tessitura and careful load management.",
+      "type": "register",
+      "suitable_phrase_emotions": [
+        {"emotion": "confidence", "condition": "At a climax within the advanced user's demonstrated belt range."},
+        {"emotion": "anger", "condition": "When intensity is contextually justified and can remain unpressed."},
+        {"emotion": "joy", "condition": "At an energetic arrival with adequate recovery and amplification context."}
+      ],
+      "risky_emotional_uses": [
+        {"emotion": "tenderness", "condition": "May overwhelm intimacy unless used as deliberate contrast."},
+        {"emotion": "sadness", "condition": "Can overstate low-arousal grief unless the phrase is a clear climax."},
+        {"emotion": "fear", "condition": "Intensity may remove intended fragility."}
+      ],
+      "valence_arousal_tendencies": {"valence_range": [0.0, 1.0], "arousal_range": [0.65, 1.0], "guidance": "High-arousal option only; never selected from emotion without range, skill and safety evidence."},
+      "minimum_useful_note_duration_s": 0.3,
+      "suitable_pitch_range_conditions": {"user_range_required": true, "relative_pitch_zones": ["middle", "upper"], "conditions": "Must fall inside the user's separately demonstrated belt range, not merely their sung range."},
+      "suitable_phrase_conditions": ["Advanced user", "Climactic target", "Recovery space", "Known belt range", "No current fatigue", "Arrangement supports intensity"],
+      "suitable_targets": ["phrase", "word", "syllable", "note"],
+      "skill_suitability": {"beginner": "not_recommended", "intermediate": "coach_required", "advanced": "coach_recommended"},
+      "vocal_safety_considerations": ["Never instruct the singer to shout, push or drag chest voice upward.", "Limit duration and repetition; require recovery space.", "Stop immediately for pain, burning, hoarseness or range loss."],
+      "contraindications": ["Unknown belt range", "Beginner without specialist supervision", "Fatigue or recent hoarseness", "Pressed phonation", "Repeated range-edge targets"],
+      "compatible_techniques": ["vibrato", "crescendo", "clear_balanced_onset"],
+      "conflicting_techniques": ["breathy_tone", "head_or_falsetto_dominant", "gentle_balanced_onset"],
+      "current_model_support": {"detectable": true, "model_label": "belt", "scope": "phrase-level experimental", "limitations": "VocalSet supports belt detection, not automatic proof that a belt recommendation is safe for another singer."},
+      "dataset_support": {"VocalSet": {"present": true, "label": "belt"}, "GTSinger": {"present": false, "label": null}, "CCMUSIC": {"present": false, "label": null}},
+      "evidence_level": "moderate",
+      "explanation_template_guidance": {"feeling": "Describe climax or resolve without equating belt with anger.", "image": "Use a focused beam, never pushing a heavy object uphill.", "try": "Only address advanced users and specify range, duration and recovery limits.", "why": "Cite high arousal, climax, trained belt range and safety checks."}
+    }
+  ],
+  "candidate_evaluation": [
+    {"candidate": "straight tone", "disposition": "accepted", "taxonomy_id": "straight_tone", "reason": "Direct VocalSet and current-model support with safe bounded guidance."},
+    {"candidate": "vibrato", "disposition": "accepted", "taxonomy_id": "vibrato", "reason": "Supported by both main datasets and the current model; duration and natural-production constraints are explicit."},
+    {"candidate": "delayed vibrato", "disposition": "accepted_expert_rule", "taxonomy_id": "delayed_vibrato", "reason": "Pedagogically meaningful combination, but no direct dataset label or transition detector."},
+    {"candidate": "breathy tone", "disposition": "accepted", "taxonomy_id": "breathy_tone", "reason": "Supported by both datasets and current detection, with airflow and range safeguards."},
+    {"candidate": "soft onset", "disposition": "merged_and_renamed", "taxonomy_id": "gentle_balanced_onset", "reason": "Soft onset is ambiguous with aspirate onset; balanced wording avoids prescribing breath leakage."},
+    {"candidate": "firm onset", "disposition": "merged_and_renamed", "taxonomy_id": "clear_balanced_onset", "reason": "Firm may imply glottal attack; clear balanced onset preserves articulation without impact."},
+    {"candidate": "vocal fry onset", "disposition": "rejected_detection_only", "taxonomy_id": null, "reason": "VocalSet and the model label fry generally, not safe onset-local use; localization and contraindication evidence are inadequate."},
+    {"candidate": "crescendo", "disposition": "accepted_expert_rule", "taxonomy_id": "crescendo", "reason": "Musically measurable and explainable, but absent from current technique labels."},
+    {"candidate": "decrescendo", "disposition": "accepted_expert_rule", "taxonomy_id": "decrescendo", "reason": "Musically measurable and explainable, but absent from current technique labels."},
+    {"candidate": "glissando", "disposition": "merged", "taxonomy_id": "portamento_glide", "reason": "GTSinger glissando evidence supports detection; recommendation is narrowed to an intentional controlled connection."},
+    {"candidate": "portamento", "disposition": "merged", "taxonomy_id": "portamento_glide", "reason": "Kept with glissando under one controlled-glide recommendation to avoid overlapping advice."},
+    {"candidate": "mixed voice", "disposition": "accepted", "taxonomy_id": "mixed_voice", "reason": "GTSinger and the current model provide evidence, but user-range and skill gates remain mandatory."},
+    {"candidate": "head_or_falsetto_dominant", "disposition": "accepted_with_limitation", "taxonomy_id": "head_or_falsetto_dominant", "reason": "Falsetto evidence exists; taxonomy explicitly refuses to equate falsetto with true head voice."},
+    {"candidate": "belt", "disposition": "accepted_advanced_only", "taxonomy_id": "belt", "reason": "VocalSet and model support detection, but recommendation requires advanced skill, known belt range and strict safety gates."},
+    {"candidate": "pharyngeal tone", "disposition": "rejected_detection_only", "taxonomy_id": null, "reason": "GTSinger and the model support the label, but terminology and safe pedagogical execution are too ambiguous for automatic advice."}
+  ]
+}

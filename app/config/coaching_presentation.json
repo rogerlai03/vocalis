@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "configuration_id": "stage5c1_coaching_presentation_v1",
+  "presentation_version": "1.0.0",
+  "word_limits": {
+    "feeling": 15,
+    "image": 20,
+    "try": 25,
+    "why": 25
+  },
+  "repeat_detection": {
+    "minimum_text_similarity": 0.9,
+    "maximum_duration_relative_change": 0.25,
+    "maximum_note_duration_change_s": 0.25,
+    "maximum_pitch_range_change_semitones": 3
+  },
+  "technique_try_templates": {
+    "straight_tone": "Keep {target} in Straight tone, holding the pitch steady before releasing naturally.",
+    "vibrato": "Add Vibrato near the end of {target}, after the pitch has settled.",
+    "delayed_vibrato": "Begin {target} steadily, then introduce Delayed vibrato near the end.",
+    "breathy_tone": "Sing {target} with a light Breathy tone while keeping the words and pitch clear.",
+    "gentle_balanced_onset": "Begin {target} with a Gentle balanced onset, avoiding a hard attack or excess air.",
+    "clear_balanced_onset": "Begin {target} with a Clear balanced onset, coordinating breath and tone precisely.",
+    "crescendo": "Use Crescendo through {target}, increasing volume gradually without pushing the pitch.",
+    "decrescendo": "Use Decrescendo through {target}, reducing volume gradually while maintaining breath support.",
+    "portamento_glide": "Use Portamento through {target}, connecting the pitches smoothly while preserving the destination note.",
+    "mixed_voice": "Sing {target} in Mixed voice, balancing vocal weight and brightness without forcing volume.",
+    "head_or_falsetto_dominant": "Sing {target} with Head- or falsetto-dominant quality, keeping the upper tone light and stable."
+  },
+  "semantic_cue_feelings": {
+    "vulnerability": "This can feel like revealing something that still feels emotionally exposed.",
+    "certainty": "This can feel like conviction becoming clearer through the line.",
+    "negation": "This can feel like resisting a thought that still carries emotional weight.",
+    "contrast": "This can feel like two opposing emotions meeting in the same thought.",
+    "distance": "This can feel like reaching toward someone who remains far away.",
+    "longing": "This can feel like wanting connection while the distance remains.",
+    "intensity": "This can feel like the emotion pressing more strongly against restraint."
+  },
+  "semantic_cue_images": {
+    "vulnerability": "One possible image is lowering your guard while speaking quietly.",
+    "certainty": "One possible image is finally saying the thought without looking away.",
+    "negation": "One possible image is pushing against a door that keeps moving back.",
+    "contrast": "One possible image is standing between two paths pulling in opposite directions.",
+    "distance": "One possible image is calling across a space that cannot yet be crossed.",
+    "longing": "One possible image is waiting beside a window for someone to return.",
+    "intensity": "One possible image is containing a feeling that keeps growing."
+  },
+  "question_templates": {
+    "feeling": "This can feel like asking for reassurance while doubt remains.",
+    "image": "One possible image is waiting in silence for an answer."
+  },
+  "repeat_templates": {
+    "feeling": "This can feel like the earlier thought returning with renewed emphasis.",
+    "image": "One possible image is the same message echoing back."
+  },
+  "combination_templates": {
+    "breathy_tone+gentle_balanced_onset": "Begin {target} with a gentle onset, then maintain a light breathy tone.",
+    "gentle_balanced_onset+breathy_tone": "Begin {target} gently, then maintain the selected light breathy tone.",
+    "vibrato+crescendo": "Gradually increase the volume through {target} while sustaining an even vibrato.",
+    "crescendo+vibrato": "Let vibrato continue evenly while the volume grows through {target}.",
+    "straight_tone+delayed_vibrato": "Begin {target} straight, then introduce vibrato near the end.",
+    "delayed_vibrato+straight_tone": "Keep {target} straight first, then allow the delayed vibrato to enter.",
+    "breathy_tone+decrescendo": "Maintain a light breathy tone while gradually reducing volume through {target}.",
+    "vibrato+decrescendo": "Maintain even vibrato while gradually reducing volume through {target}."
+  },
+  "alternative_templates": {
+    "straight_tone": "For a more restrained option, keep {target} in Straight tone instead.",
+    "vibrato": "For a more expressive option, add Vibrato near the end of {target} instead.",
+    "breathy_tone": "For a softer option, use a light Breathy tone on {target} instead.",
+    "default": "As an optional contrast, use {technique} on {target} instead."
+  }
+}

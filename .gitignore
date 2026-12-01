@@ -1,0 +1,28 @@
+# Local Python environments and caches
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Frontend dependencies and builds
+frontend/node_modules/
+frontend/.vinext/
+frontend/dist/
+
+# User uploads, copyrighted songs, generated project outputs, and local data
+data/
+logs/
+research/
+
+# Credentials and local tooling
+.env
+.env.*
+!.env.example
+secrets/
+.codex/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/

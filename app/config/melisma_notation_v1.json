@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "configuration_id": "melisma_notation_v1",
+  "minimum_notes_per_melisma": 2,
+  "maximum_inter_note_gap_s": 0.09,
+  "maximum_inter_note_gap_beats": 0.2,
+  "minimum_syllable_note_overlap": 0.35,
+  "minimum_note_duration_s": 0.08,
+  "slur_pitch_change_requirement_semitones": 0.5,
+  "maximum_slur_interval_semitones": 7,
+  "maximum_automatic_melisma_length": 8,
+  "extender_confidence_threshold": 0.72,
+  "slur_confidence_threshold": 0.82,
+  "minimum_alignment_score": 0.45,
+  "strong_onset_prominence": 0.9,
+  "onset_boundary_tolerance_s": 0.065,
+  "likely_fragment_max_note_duration_s": 0.18,
+  "likely_fragment_short_note_ratio": 0.6,
+  "word_proxy_reliability": 0.82,
+  "explicit_syllable_reliability": 0.94,
+  "aligned_syllable_reliability": 1.0,
+  "short_vocalisations": ["ah", "eh", "hm", "mm", "mmm", "oh", "ooh", "oooh", "uh", "whoa", "woah"]
+}

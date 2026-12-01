@@ -1,0 +1,5 @@
+# Install the appropriate CUDA-enabled PyTorch build separately first.
+whisperx==3.8.6
+faster-whisper==1.2.1
+numpy==2.4.6
+scipy==1.17.1

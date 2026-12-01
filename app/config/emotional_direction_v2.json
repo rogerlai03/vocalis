@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "configuration_id": "emotional_direction_v2",
+  "dimension_guidance": {
+    "valence": {
+      "negative": ["sadness", "anger", "fear", "loneliness", "regret"],
+      "positive": ["joy", "tenderness", "hope", "confidence"],
+      "neutral": ["neutral_or_ambiguous"]
+    },
+    "arousal_baseline": {
+      "low": ["sadness", "tenderness", "loneliness", "regret"],
+      "variable": ["fear", "hope", "neutral_or_ambiguous"],
+      "high": ["joy", "anger", "confidence"]
+    },
+    "phrase_types": ["lexical", "incomplete", "repeated", "short_vocalisation"],
+    "audio_intensity_modifiers": {"quiet": -0.12, "strong": 0.12, "building": 0.06}
+  },
+  "thresholds": {
+    "specific_emotion_minimum": 0.34,
+    "secondary_absolute_minimum": 0.13,
+    "secondary_relative_minimum": 0.25,
+    "maximum_secondary_emotions": 1,
+    "context_weight_for_incomplete_phrase": 0.22,
+    "high_intensity": 0.67,
+    "low_intensity": 0.34,
+    "wide_pitch_range_semitones": 7,
+    "meaningful_repeat_pitch_change_semitones": 3,
+    "meaningful_repeat_energy_change": 0.18
+  },
+  "emotion_families": {
+    "sadness": {"core": "sadness", "tone": "negative", "warmth": "low"},
+    "joy": {"core": "joy", "tone": "positive", "warmth": "high"},
+    "anger": {"core": "frustration", "tone": "negative", "warmth": "low"},
+    "fear": {"core": "vulnerability", "tone": "negative", "warmth": "low"},
+    "tenderness": {"core": "affection", "tone": "positive", "warmth": "high"},
+    "hope": {"core": "hope", "tone": "positive", "warmth": "medium"},
+    "loneliness": {"core": "loneliness", "tone": "negative", "warmth": "low"},
+    "regret": {"core": "regret", "tone": "negative", "warmth": "medium"},
+    "confidence": {"core": "confidence", "tone": "positive", "warmth": "medium"},
+    "neutral_or_ambiguous": {"core": "natural focus", "tone": "neutral", "warmth": "medium"}
+  },
+  "compatible_blends": {
+    "sadness": ["hope", "tenderness", "loneliness", "regret", "fear"],
+    "joy": ["hope", "tenderness", "confidence"],
+    "anger": ["sadness", "confidence", "regret", "fear"],
+    "fear": ["sadness", "hope", "tenderness", "confidence"],
+    "tenderness": ["sadness", "joy", "hope", "loneliness", "regret", "fear"],
+    "hope": ["sadness", "joy", "tenderness", "confidence", "fear", "regret"],
+    "loneliness": ["sadness", "tenderness", "hope", "regret"],
+    "regret": ["sadness", "tenderness", "hope", "loneliness"],
+    "confidence": ["joy", "hope", "anger", "fear"],
+    "neutral_or_ambiguous": []
+  },
+  "conflicting_pairs": [
+    ["joy", "sadness"],
+    ["confidence", "fear"],
+    ["anger", "tenderness"]
+  ],
+  "blend_shades": {
+    "hope": "remaining hope",
+    "tenderness": "affection",
+    "loneliness": "loneliness",
+    "regret": "regret",
+    "fear": "uncertainty",
+    "sadness": "sadness",
+    "joy": "joy",
+    "confidence": "determination",
+    "anger": "frustration"
+  },
+  "delivery_modifiers": {
+    "intensity": {
+      "restrained": ["restrained", "quietly held"],
+      "moderate": ["clear", "steady"],
+      "strong": ["strong", "fully expressed"]
+    },
+    "urgency": {
+      "urgent": ["urgent", "pressing"],
+      "controlled": ["controlled", "contained"],
+      "open": ["open", "unforced"]
+    },
+    "movement": {
+      "building": ["building", "growing"],
+      "releasing": ["releasing", "settling"],
+      "steady": ["steady", "centred"]
+    }
+  },
+  "fallback": {
+    "emotional_cores": ["natural focus", "steady attention", "clear expression"],
+    "delivery_qualities": ["with controlled intensity", "with smooth phrasing", "with attentive lyric delivery"],
+    "why_music": [
+      "the connected delivery keeps the line clear and natural",
+      "the steady melodic shape favours clarity over an added dramatic effect",
+      "the vocal line is best served by smooth phrasing and clear words"
+    ]
+  },
+  "vocalisation": {
+    "cores": {
+      "building": "rising intensity",
+      "releasing": "emotional release",
+      "steady": "gentle continuation",
+      "melisma": "flowing emphasis",
+      "sustained": "sustained emphasis"
+    },
+    "why_components": {
+      "building": "the rising delivery gives the sound a sense of movement",
+      "releasing": "the easing delivery lets the sound settle naturally",
+      "steady": "the smooth vocal line connects the surrounding phrases",
+      "melisma": "the connected notes make vowel consistency more important than literal meaning",
+      "sustained": "the held vowel provides space for controlled expression"
+    }
+  },
+  "why_components": {
+    "music": {
+      "quiet": "the gentler vocal delivery keeps it restrained",
+      "strong": "the stronger vocal delivery brings the feeling forward",
+      "building": "the growing vocal energy creates a gradual emotional build",
+      "releasing": "the easing delivery lets the feeling settle",
+      "rising": "the rising melody adds urgency without changing the words",
+      "falling": "the falling melody gives the line a sense of release",
+      "wide": "the wider melodic range gives the feeling more reach",
+      "sustained": "the sustained sound gives the feeling room to develop",
+      "breathy": "the lighter vocal colour keeps the line intimate",
+      "straight": "the steadier tone keeps the words direct",
+      "default": "the connected vocal line supports a clear, natural delivery"
+    }
+  },
+  "short_vocalisations": ["oh", "ooh", "ah", "aah", "mm", "mmm", "hm", "hey", "la", "na", "woo"],
+  "forbidden_learner_phrases": [
+    "Emotion unclear",
+    "The NLP result suggests",
+    "Phrase timing supports",
+    "classifier",
+    "probability",
+    "threshold"
+  ],
+  "word_limits": {
+    "emotional_intention_min": 2,
+    "emotional_intention_max": 7,
+    "why_this_fits": 25,
+    "important_words": 3
+  }
+}

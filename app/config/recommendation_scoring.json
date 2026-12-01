@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "configuration_id": "stage5b1_tightened_recommendation_v1_1",
+  "status": "experimental_not_production",
+  "score_weights": {
+    "emotional_fit": 0.25,
+    "semantic_fit": 0.2,
+    "musical_feasibility": 0.25,
+    "target_feasibility": 0.15,
+    "evidence_quality": 0.15
+  },
+  "thresholds": {
+    "minimum_recommendation_score": 0.7,
+    "minimum_component_evidence": 0.3,
+    "word_target_alignment_score": 0.6,
+    "note_target_lyric_quality_score": 0.65,
+    "minimum_salience_score": 0.003,
+    "salience_normalization_score": 0.08,
+    "minimum_word_duration_s": 0.18,
+    "minimum_word_characters": 3,
+    "minimum_note_word_overlap_ratio": 0.35,
+    "onset_word_tolerance_s": 0.2,
+    "transition_minimum_semitones": 3,
+    "transition_maximum_semitones": 8,
+    "transition_minimum_duration_s": 0.45,
+    "transition_maximum_gap_s": 0.08,
+    "transition_maximum_unvoiced_gap_s": 0.08,
+    "transition_minimum_note_duration_s": 0.18,
+    "transition_minimum_confidence_proxy": 0.55,
+    "transition_game_pitch_tolerance_semitones": 1.0,
+    "transition_game_time_tolerance_s": 0.2,
+    "require_game_agreement_when_available": true,
+    "provisional_emotion_penalty": 0.07,
+    "ambiguous_emotion_penalty": 0.06,
+    "ambiguous_emotion_evidence_multiplier": 0.6,
+    "straight_tone_ambiguity_penalty": 0.1,
+    "weak_semantic_evidence_penalty": 0.08,
+    "straight_tone_minimum_semantic_fit": 0.55,
+    "straight_tone_minimum_sustained_duration_s": 0.45,
+    "straight_tone_minimum_phrase_note_coverage": 0.4,
+    "expert_rule_only_penalty": 0.04,
+    "maximum_recommendation_count": 3
+  },
+  "register_evidence_thresholds": {
+    "mixed_voice": 0.54,
+    "head_or_falsetto_dominant": 0.74,
+    "minimum_probability_margin": 0.12,
+    "minimum_voiced_coverage": 0.35,
+    "require_matching_register_decision": true,
+    "block_manual_review": true,
+    "block_conflicting_evidence": true
+  },
+  "straight_tone_positive_cues": [
+    "restraint",
+    "vulnerability",
+    "loss",
+    "certainty",
+    "contrast",
+    "negation"
+  ],
+  "component_weights": {
+    "emotional_fit": {"normalized_labels": 0.65, "valence_arousal_similarity": 0.35},
+    "semantic_fit": {"base_score": 0.3, "cue_affinity": 0.35, "salient_word_strength": 0.2, "song_position_affinity": 0.15},
+    "evidence_quality": {"transcript_quality": 0.3, "emotion_confidence": 0.25, "word_alignment_quality": 0.25, "model_or_rule_evidence": 0.2},
+    "word_target": {"alignment_quality": 0.5, "note_overlap": 0.3, "salience_strength": 0.2},
+    "note_target": {"lyric_quality": 0.35, "duration_fit": 0.45, "phrase_note_coverage": 0.2}
+  },
+  "inactive_techniques": ["belt"],
+  "excluded_techniques": ["vocal_fry", "pharyngeal"],
+  "near_duplicate_technique_groups": [
+    ["vibrato", "delayed_vibrato"],
+    ["gentle_balanced_onset", "clear_balanced_onset"],
+    ["crescendo", "decrescendo"]
+  ],
+  "alternative_technique_groups": [
+    ["vibrato", "delayed_vibrato", "straight_tone"],
+    ["vibrato", "portamento_glide"],
+    ["straight_tone", "breathy_tone"],
+    ["gentle_balanced_onset", "clear_balanced_onset"],
+    ["crescendo", "decrescendo"]
+  ],
+  "semantic_cues": {
+    "vulnerability": ["afraid", "alone", "broken", "cry", "dark", "empty", "fear", "fragile", "hurt", "lonely", "lost", "miss", "sorry", "tears", "weak"],
+    "connection": ["belong", "close", "heart", "hold", "home", "kiss", "love", "near", "together", "touch", "with", "you"],
+    "certainty": ["always", "believe", "certain", "know", "must", "never", "promise", "sure", "truth", "will"],
+    "loss": ["apart", "away", "end", "farewell", "forget", "gone", "goodbye", "leave", "left", "lost", "without"],
+    "motion": ["back", "come", "fall", "fly", "go", "move", "rise", "run", "turn", "walk"],
+    "release": ["breathe", "free", "let", "open", "release", "rest", "sleep"],
+    "intensity": ["again", "all", "every", "forever", "more", "need", "really", "so", "strong", "want"],
+    "restraint": ["barely", "quiet", "secret", "soft", "still", "wait", "whisper"],
+    "negation": ["ain't", "can't", "cannot", "don't", "never", "no", "not", "nothing", "won't"],
+    "question": ["how", "what", "when", "where", "who", "why"]
+    ,"contrast": ["although", "but", "however", "instead", "still", "though", "yet"]
+  },
+  "technique_profiles": {
+    "straight_tone": {
+      "emotion_affinity": {"sadness": 0.7, "joy": 0.35, "anger": 0.55, "fear": 0.5, "tenderness": 0.55, "hope": 0.5, "loneliness": 0.75, "regret": 0.7, "confidence": 0.7, "neutral_or_ambiguous": 0.85},
+      "vad_target": {"valence": 0.42, "arousal": 0.3},
+      "semantic_affinity": {"restraint": 0.95, "certainty": 0.7, "negation": 0.65, "vulnerability": 0.55},
+      "position_affinity": {"early": 0.75, "middle": 0.65, "late": 0.55},
+      "musical_requirement": "sustain_or_phrase"
+    },
+    "vibrato": {
+      "emotion_affinity": {"sadness": 0.75, "joy": 0.65, "anger": 0.35, "fear": 0.4, "tenderness": 0.85, "hope": 0.7, "loneliness": 0.65, "regret": 0.7, "confidence": 0.65, "neutral_or_ambiguous": 0.4},
+      "vad_target": {"valence": 0.58, "arousal": 0.55},
+      "semantic_affinity": {"connection": 0.85, "vulnerability": 0.75, "intensity": 0.65, "loss": 0.65},
+      "position_affinity": {"early": 0.45, "middle": 0.7, "late": 0.85},
+      "musical_requirement": "sustained_note"
+    },
+    "delayed_vibrato": {
+      "emotion_affinity": {"sadness": 0.8, "joy": 0.5, "anger": 0.3, "fear": 0.45, "tenderness": 0.9, "hope": 0.75, "loneliness": 0.75, "regret": 0.8, "confidence": 0.55, "neutral_or_ambiguous": 0.45},
+      "vad_target": {"valence": 0.48, "arousal": 0.48},
+      "semantic_affinity": {"vulnerability": 0.9, "loss": 0.8, "connection": 0.75, "restraint": 0.7},
+      "position_affinity": {"early": 0.4, "middle": 0.7, "late": 0.9},
+      "musical_requirement": "long_sustained_note"
+    },
+    "breathy_tone": {
+      "emotion_affinity": {"sadness": 0.75, "joy": 0.4, "anger": 0.2, "fear": 0.6, "tenderness": 0.9, "hope": 0.55, "loneliness": 0.85, "regret": 0.75, "confidence": 0.3, "neutral_or_ambiguous": 0.45},
+      "vad_target": {"valence": 0.42, "arousal": 0.28},
+      "semantic_affinity": {"vulnerability": 0.95, "connection": 0.75, "loss": 0.75, "restraint": 0.9},
+      "position_affinity": {"early": 0.8, "middle": 0.65, "late": 0.45},
+      "musical_requirement": "voiced_phrase"
+    },
+    "gentle_balanced_onset": {
+      "emotion_affinity": {"sadness": 0.7, "joy": 0.45, "anger": 0.2, "fear": 0.65, "tenderness": 0.9, "hope": 0.6, "loneliness": 0.75, "regret": 0.7, "confidence": 0.35, "neutral_or_ambiguous": 0.5},
+      "vad_target": {"valence": 0.48, "arousal": 0.25},
+      "semantic_affinity": {"vulnerability": 0.9, "connection": 0.75, "restraint": 0.9, "question": 0.65},
+      "position_affinity": {"early": 0.85, "middle": 0.65, "late": 0.55},
+      "musical_requirement": "aligned_onset"
+    },
+    "clear_balanced_onset": {
+      "emotion_affinity": {"sadness": 0.35, "joy": 0.65, "anger": 0.7, "fear": 0.3, "tenderness": 0.4, "hope": 0.75, "loneliness": 0.3, "regret": 0.35, "confidence": 0.9, "neutral_or_ambiguous": 0.55},
+      "vad_target": {"valence": 0.65, "arousal": 0.68},
+      "semantic_affinity": {"certainty": 0.95, "intensity": 0.85, "motion": 0.65, "question": 0.6},
+      "position_affinity": {"early": 0.55, "middle": 0.7, "late": 0.8},
+      "musical_requirement": "aligned_onset"
+    },
+    "crescendo": {
+      "emotion_affinity": {"sadness": 0.45, "joy": 0.75, "anger": 0.75, "fear": 0.55, "tenderness": 0.55, "hope": 0.9, "loneliness": 0.4, "regret": 0.45, "confidence": 0.85, "neutral_or_ambiguous": 0.35},
+      "vad_target": {"valence": 0.68, "arousal": 0.75},
+      "semantic_affinity": {"intensity": 0.95, "certainty": 0.8, "motion": 0.75, "release": 0.65},
+      "position_affinity": {"early": 0.45, "middle": 0.75, "late": 0.9},
+      "musical_requirement": "long_phrase"
+    },
+    "decrescendo": {
+      "emotion_affinity": {"sadness": 0.8, "joy": 0.4, "anger": 0.3, "fear": 0.55, "tenderness": 0.85, "hope": 0.45, "loneliness": 0.8, "regret": 0.8, "confidence": 0.4, "neutral_or_ambiguous": 0.55},
+      "vad_target": {"valence": 0.4, "arousal": 0.25},
+      "semantic_affinity": {"loss": 0.9, "release": 0.8, "vulnerability": 0.75, "restraint": 0.85},
+      "position_affinity": {"early": 0.35, "middle": 0.65, "late": 0.95},
+      "musical_requirement": "long_phrase"
+    },
+    "portamento_glide": {
+      "emotion_affinity": {"sadness": 0.7, "joy": 0.5, "anger": 0.35, "fear": 0.45, "tenderness": 0.85, "hope": 0.7, "loneliness": 0.7, "regret": 0.75, "confidence": 0.5, "neutral_or_ambiguous": 0.35},
+      "vad_target": {"valence": 0.5, "arousal": 0.5},
+      "semantic_affinity": {"motion": 0.95, "connection": 0.8, "loss": 0.7, "release": 0.65},
+      "position_affinity": {"early": 0.45, "middle": 0.7, "late": 0.8},
+      "musical_requirement": "pitch_transition"
+    },
+    "mixed_voice": {
+      "emotion_affinity": {"sadness": 0.4, "joy": 0.75, "anger": 0.65, "fear": 0.35, "tenderness": 0.5, "hope": 0.8, "loneliness": 0.35, "regret": 0.4, "confidence": 0.9, "neutral_or_ambiguous": 0.45},
+      "vad_target": {"valence": 0.7, "arousal": 0.72},
+      "semantic_affinity": {"certainty": 0.9, "intensity": 0.85, "motion": 0.65, "connection": 0.55},
+      "position_affinity": {"early": 0.4, "middle": 0.75, "late": 0.9},
+      "musical_requirement": "voiced_phrase"
+    },
+    "head_or_falsetto_dominant": {
+      "emotion_affinity": {"sadness": 0.7, "joy": 0.6, "anger": 0.25, "fear": 0.6, "tenderness": 0.85, "hope": 0.8, "loneliness": 0.75, "regret": 0.65, "confidence": 0.45, "neutral_or_ambiguous": 0.4},
+      "vad_target": {"valence": 0.58, "arousal": 0.5},
+      "semantic_affinity": {"vulnerability": 0.85, "release": 0.85, "connection": 0.7, "motion": 0.65},
+      "position_affinity": {"early": 0.45, "middle": 0.7, "late": 0.85},
+      "musical_requirement": "voiced_phrase"
+    }
+  },
+  "limitations": [
+    "Weights and profiles are transparent expert-informed heuristics and have not been validated against expert recommendation labels.",
+    "Emotion mappings are contextual score contributions, never direct one-to-one recommendation rules.",
+    "Stage 5B deliberately does not enforce the safety and user-profile fields preserved in the Stage 5A taxonomy.",
+    "Belt remains inactive until user profile and safety logic are implemented."
+  ]
+}

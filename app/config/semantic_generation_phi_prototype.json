@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "status": "experimental_not_production",
+  "model": {
+    "repo_id": "microsoft/Phi-4-mini-instruct-onnx",
+    "revision": "fc04c8f93df696602fd9f300a30d1bf2e3081347",
+    "configuration": "gpu/gpu-int4-rtn-block-32",
+    "local_path": "models/semantic/phi-4-mini-instruct-onnx/gpu/gpu-int4-rtn-block-32",
+    "licence": "MIT",
+    "parameter_count": 3800000000,
+    "quantization": "ONNX RTN block-32 INT4"
+  },
+  "inference": {
+    "seed": 1707,
+    "temperature": 0.0,
+    "song_max_tokens": 650,
+    "phrase_max_tokens": 300
+  },
+  "word_limits": {
+    "central_situation": 55,
+    "theme": 10,
+    "imagery_meaning": 25,
+    "journey_stage": 25,
+    "simple_lyric_meaning": 32,
+    "imagined_situation": 38,
+    "emotional_intention": 12,
+    "uncertainty_note": 20
+  },
+  "grounding": {
+    "require_current_phrase_evidence": true,
+    "require_exact_supplied_quotes": true,
+    "forbidden_output_terms": [
+      "technique",
+      "register",
+      "recommendation_score",
+      "musicxml",
+      "midi"
+    ]
+  }
+}

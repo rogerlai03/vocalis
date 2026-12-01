@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "experimental_not_production",
+  "model": {
+    "repo_id": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+    "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+    "filename": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "local_path": "models/semantic/qwen2.5-1.5b-instruct-gguf/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "licence": "Apache-2.0",
+    "parameter_count": 1540000000,
+    "quantization": "GGUF Q4_K_M"
+  },
+  "inference": {
+    "context_tokens": 8192,
+    "gpu_layers": -1,
+    "threads": 8,
+    "batch_size": 512,
+    "seed": 1707,
+    "temperature": 0.1,
+    "song_max_tokens": 600,
+    "phrase_max_tokens": 240
+  },
+  "word_limits": {
+    "central_situation": 55,
+    "theme": 10,
+    "imagery_meaning": 25,
+    "journey_stage": 25,
+    "simple_lyric_meaning": 32,
+    "imagined_situation": 38,
+    "emotional_intention": 12,
+    "uncertainty_note": 20
+  },
+  "grounding": {
+    "require_current_phrase_evidence": true,
+    "require_exact_supplied_quotes": true,
+    "forbidden_output_terms": [
+      "technique",
+      "register",
+      "recommendation_score",
+      "musicxml",
+      "midi"
+    ]
+  }
+}

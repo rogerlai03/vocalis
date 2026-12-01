@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "filter_version": "lyric_hallucination_filter_v1",
+  "thresholds": {
+    "accepted_max_risk_score": 1.15,
+    "rejected_min_risk_score": 2.4,
+    "strong_acoustic_support": 0.62,
+    "weak_acoustic_support": 0.28,
+    "minimum_word_timing_coverage": 0.6,
+    "strong_word_timing_coverage": 0.85,
+    "low_mean_word_probability": 0.5,
+    "high_no_speech_probability": 0.72,
+    "very_high_no_speech_probability": 0.9,
+    "low_average_log_probability": -1.0,
+    "very_low_average_log_probability": -1.45,
+    "high_compression_ratio": 2.4,
+    "maximum_words_per_second": 5.5,
+    "minimum_source_agreement": 0.3,
+    "energy_reference_percentile": 75.0,
+    "energy_noise_percentile": 20.0,
+    "active_frame_fraction": 0.2
+  },
+  "risk_weights": {
+    "weak_acoustic_support": 1.25,
+    "very_weak_acoustic_support": 1.35,
+    "high_no_speech_probability": 0.8,
+    "very_high_no_speech_probability": 0.8,
+    "low_average_log_probability": 0.65,
+    "very_low_average_log_probability": 0.65,
+    "high_compression_ratio": 0.65,
+    "poor_word_timing_support": 0.85,
+    "low_mean_word_probability": 0.55,
+    "implausible_word_rate": 0.55,
+    "suspicious_repetition": 0.9,
+    "suspicious_language_pattern": 1.15,
+    "low_source_agreement": 0.55
+  },
+  "pattern_categories": {
+    "video_outro": [
+      "\\bthank(?:s| you)? for watching\\b",
+      "\\bthanks for viewing\\b",
+      "\\bsee you in (?:the )?next video\\b"
+    ],
+    "subscription_or_channel": [
+      "\\b(?:please )?(?:like and )?subscribe\\b",
+      "\\bturn on (?:the )?notifications\\b",
+      "\\bmy channel\\b"
+    ],
+    "subtitle_or_credit": [
+      "\\bsubtitles? (?:by|provided by)\\b",
+      "\\bcaptions? (?:by|provided by)\\b",
+      "\\btranslated by\\b",
+      "\\ball rights reserved\\b"
+    ],
+    "generic_acknowledgement": [
+      "\\bthank you for listening\\b",
+      "\\bthank you very much\\b"
+    ]
+  },
+  "protected_vocalisations": [
+    "ah", "aah", "oh", "ooh", "oooh", "uh", "mm", "mmm", "la", "na"
+  ]
+}

@@ -1,0 +1,320 @@
+{
+  "schema_version": 1,
+  "configuration_id": "vocal_coaching_v1",
+  "learner_output_word_limits": {
+    "execution_total": 35,
+    "avoid": 24,
+    "practice": 30,
+    "safety": 28
+  },
+  "detection": {
+    "maximum_learner_labels": 2,
+    "weak_evidence_text": "No clear vocal technique detected",
+    "label_names": {
+      "belt": "Belt",
+      "breathy": "Breathy tone",
+      "straight_tone": "Straight tone",
+      "vibrato": "Vibrato",
+      "vocal_fry": "Vocal fry",
+      "mixed_voice": "Mixed voice",
+      "falsetto": "Falsetto-dominant tone",
+      "pharyngeal": "Focused pharyngeal quality",
+      "glissando": "Glissando"
+    },
+    "compatible_pairs": [
+      ["breathy", "falsetto"],
+      ["straight_tone", "mixed_voice"],
+      ["vibrato", "mixed_voice"],
+      ["vibrato", "falsetto"],
+      ["glissando", "mixed_voice"],
+      ["pharyngeal", "mixed_voice"]
+    ]
+  },
+  "advanced_safeguards": {
+    "belt": {
+      "minimum_intensity": 0.68,
+      "minimum_feasibility": 0.78,
+      "minimum_stable_duration_s": 0.45,
+      "required_source": "stage5b1_or_approved",
+      "blocked_registers": ["head_or_falsetto_dominant"]
+    },
+    "vocal_fry": {
+      "maximum_target_duration_s": 0.55,
+      "allowed_locations": ["phrase_onset", "stylistic_transition"],
+      "required_source": "detected_or_selected"
+    },
+    "pharyngeal_tone": {
+      "minimum_feasibility": 0.75,
+      "requires_detected_label": "pharyngeal",
+      "blocked_flags": ["constriction_risk"]
+    },
+    "mixed_voice": {
+      "required_registers": ["mixed"],
+      "minimum_feasibility": 0.72
+    },
+    "head_or_falsetto_dominant": {
+      "required_registers": ["head_or_falsetto_dominant"],
+      "minimum_feasibility": 0.72
+    }
+  },
+  "fallback": {
+    "learner_name": "Natural, connected delivery",
+    "family": "foundational",
+    "execution_principles": [
+      "Keep the pitch centred and the words clear",
+      "Plan one easy breath and connect the phrase smoothly",
+      "Keep the vowel shape consistent through each sustained sound"
+    ],
+    "common_errors": [
+      "Do not rush the rhythm or sacrifice clear words for extra vocal effects",
+      "Avoid holding unnecessary tension while trying to copy the reference singer"
+    ],
+    "practice_components": [
+      "Speak the phrase in rhythm, then sing it slowly with the same clear words",
+      "Hum the melody once, then add the lyric without changing the rhythm",
+      "Sing the phrase at half intensity and check that every pitch remains connected"
+    ]
+  },
+  "techniques": {
+    "straight_tone": {
+      "learner_name": "Straight tone",
+      "family": "tone_quality",
+      "applicable_locations": ["entire_phrase", "sustained_vowel", "long_final_note"],
+      "required_evidence": ["stable_pitch"],
+      "minimum_duration_s": 0.2,
+      "pitch_movement": "stable",
+      "compatible_emotional_directions": ["restrained", "direct", "calm", "uncertain"],
+      "execution_principles": ["Centre the pitch with an easy, steady airflow", "Keep the tone clear without locking the jaw or throat"],
+      "common_errors": ["Avoid making the sound rigid or pressed just to remove vibrato"],
+      "practice_components": ["Sustain the target vowel evenly, then sing the full word without changing its pitch centre"],
+      "safety_level": "standard",
+      "contraindicating_evidence": ["pressed_tone"],
+      "advanced": false,
+      "fallback": "natural_delivery"
+    },
+    "vibrato": {
+      "learner_name": "Vibrato",
+      "family": "tone_quality",
+      "applicable_locations": ["sustained_vowel", "long_final_note"],
+      "required_evidence": ["sustained_note"],
+      "minimum_duration_s": 0.6,
+      "pitch_movement": "stable_before_oscillation",
+      "compatible_emotional_directions": ["warm", "tender", "released", "aching"],
+      "execution_principles": ["Establish a stable pitch first, then allow a small natural vibrato", "Keep the oscillation moderate and the vowel steady"],
+      "common_errors": ["Do not shake the jaw or force a wide wobble"],
+      "practice_components": ["Hold the vowel straight for two counts, then let a gentle vibrato appear before the release"],
+      "safety_level": "standard",
+      "contraindicating_evidence": ["insufficient_sustain"],
+      "advanced": false,
+      "fallback": "straight_tone"
+    },
+    "delayed_vibrato": {
+      "learner_name": "Delayed vibrato",
+      "family": "tone_quality",
+      "applicable_locations": ["long_final_note", "sustained_vowel"],
+      "required_evidence": ["long_sustained_note"],
+      "minimum_duration_s": 1.2,
+      "pitch_movement": "stable_then_oscillating",
+      "compatible_emotional_directions": ["opening", "release", "tender", "reflective"],
+      "execution_principles": ["Begin with an easy straight tone", "Release into gentle vibrato only near the end"],
+      "common_errors": ["Avoid immediate or exaggerated oscillation at the start of the note"],
+      "practice_components": ["Divide the sustained vowel into a straight first half and a relaxed vibrato second half"],
+      "safety_level": "standard",
+      "contraindicating_evidence": ["insufficient_sustain"],
+      "advanced": false,
+      "fallback": "straight_tone"
+    },
+    "breathy_tone": {
+      "learner_name": "Breathy tone",
+      "family": "tone_quality",
+      "applicable_locations": ["target_word", "entire_short_phrase", "gentle_ending"],
+      "required_evidence": ["available_breath", "comfortable_pitch"],
+      "minimum_duration_s": 0.25,
+      "pitch_movement": "any",
+      "compatible_emotional_directions": ["intimate", "vulnerable", "tender", "distant"],
+      "execution_principles": ["Use a gentle onset with slight airiness", "Keep enough tonal core for clear pitch and words"],
+      "common_errors": ["Avoid leaking so much air that the pitch or phrase ending disappears"],
+      "practice_components": ["Sing the target once clearly, then repeat with only a small increase in airflow"],
+      "safety_level": "caution",
+      "contraindicating_evidence": ["long_high_phrase", "breath_shortage"],
+      "advanced": false,
+      "fallback": "gentle_balanced_onset"
+    },
+    "gentle_balanced_onset": {
+      "learner_name": "Gentle balanced onset",
+      "family": "onset",
+      "applicable_locations": ["phrase_onset", "target_word"],
+      "required_evidence": ["aligned_word_onset"],
+      "minimum_duration_s": 0.08,
+      "pitch_movement": "any",
+      "compatible_emotional_directions": ["gentle", "tender", "hesitant", "reflective"],
+      "execution_principles": ["Let breath and tone begin together", "Place the first vowel gently but keep it clear"],
+      "common_errors": ["Avoid a hard throat attack or an unsupported whisper"],
+      "practice_components": ["Speak the first word softly, then sing its opening vowel on the target pitch"],
+      "safety_level": "standard",
+      "contraindicating_evidence": ["hard_attack"],
+      "advanced": false,
+      "fallback": "natural_delivery"
+    },
+    "clear_balanced_onset": {
+      "learner_name": "Clear balanced onset",
+      "family": "onset",
+      "applicable_locations": ["phrase_onset", "target_word"],
+      "required_evidence": ["aligned_word_onset"],
+      "minimum_duration_s": 0.08,
+      "pitch_movement": "any",
+      "compatible_emotional_directions": ["direct", "confident", "urgent", "hopeful"],
+      "execution_principles": ["Begin the vowel promptly with clear pitch", "Use precise timing rather than extra throat pressure"],
+      "common_errors": ["Do not turn a clear onset into a hard glottal attack"],
+      "practice_components": ["Speak the target word on the beat, then sing it with the same clean timing"],
+      "safety_level": "standard",
+      "contraindicating_evidence": ["pressed_onset"],
+      "advanced": false,
+      "fallback": "natural_delivery"
+    },
+    "crescendo": {
+      "learner_name": "Crescendo",
+      "family": "dynamic_shaping",
+      "applicable_locations": ["rising_section", "entire_phrase", "sustained_vowel"],
+      "required_evidence": ["sufficient_phrase_duration"],
+      "minimum_duration_s": 0.75,
+      "pitch_movement": "any",
+      "compatible_emotional_directions": ["building", "hopeful", "urgent", "expansive"],
+      "execution_principles": ["Increase energy gradually while keeping pitch steady", "Keep consonants and vowels clear as the sound grows"],
+      "common_errors": ["Avoid a sudden jump into shouting"],
+      "practice_components": ["Sing the phrase quietly, mark its midpoint, then grow smoothly from there to the end"],
+      "safety_level": "caution",
+      "contraindicating_evidence": ["insufficient_duration", "range_extreme"],
+      "advanced": false,
+      "fallback": "natural_delivery"
+    },
+    "decrescendo": {
+      "learner_name": "Decrescendo",
+      "family": "dynamic_shaping",
+      "applicable_locations": ["gentle_ending", "long_final_note", "entire_phrase"],
+      "required_evidence": ["sufficient_phrase_duration"],
+      "minimum_duration_s": 0.75,
+      "pitch_movement": "any",
+      "compatible_emotional_directions": ["settling", "tender", "resigned", "distant"],
+      "execution_principles": ["Reduce intensity gradually without losing support", "Carry the pitch and final consonant through the ending"],
+      "common_errors": ["Avoid letting the pitch collapse or the final word vanish"],
+      "practice_components": ["Sustain the ending at one pitch and fade gently while keeping the vowel centred"],
+      "safety_level": "standard",
+      "contraindicating_evidence": ["insufficient_duration"],
+      "advanced": false,
+      "fallback": "natural_delivery"
+    },
+    "portamento_glide": {
+      "learner_name": "Controlled glide",
+      "family": "pitch_movement",
+      "applicable_locations": ["pitch_transition", "melodic_run"],
+      "required_evidence": ["reliable_pitch_transition"],
+      "minimum_duration_s": 0.12,
+      "pitch_movement": "continuous_between_distinct_pitches",
+      "compatible_emotional_directions": ["yearning", "tender", "expressive", "playful"],
+      "execution_principles": ["Hear the starting and destination pitches first", "Connect them continuously and arrive cleanly on the destination"],
+      "common_errors": ["Avoid uncontrolled scooping or overshooting the destination pitch"],
+      "practice_components": ["Sing the two pitches separately, then reconnect them slowly on one vowel"],
+      "safety_level": "standard",
+      "contraindicating_evidence": ["unreliable_pitch_transition"],
+      "advanced": false,
+      "fallback": "natural_delivery"
+    },
+    "glissando": {
+      "learner_name": "Glissando",
+      "family": "pitch_movement",
+      "applicable_locations": ["pitch_transition", "melodic_run"],
+      "required_evidence": ["reliable_pitch_transition"],
+      "minimum_duration_s": 0.12,
+      "pitch_movement": "continuous_between_distinct_pitches",
+      "compatible_emotional_directions": ["expressive", "yearning", "playful"],
+      "execution_principles": ["Set a clear starting pitch", "Slide continuously and land accurately on the destination"],
+      "common_errors": ["Avoid turning every interval into an uncontrolled scoop"],
+      "practice_components": ["Trace the interval slowly on one vowel, then restore the lyric and original speed"],
+      "safety_level": "standard",
+      "contraindicating_evidence": ["unreliable_pitch_transition"],
+      "advanced": false,
+      "fallback": "natural_delivery"
+    },
+    "mixed_voice": {
+      "learner_name": "Mixed-voice approach",
+      "family": "register",
+      "applicable_locations": ["rising_section", "upper_phrase", "target_word"],
+      "required_evidence": ["mixed_register_support", "known_user_range"],
+      "minimum_duration_s": 0.15,
+      "pitch_movement": "rising_or_upper",
+      "compatible_emotional_directions": ["connected", "strong", "hopeful", "urgent"],
+      "execution_principles": ["Keep the tone connected as pitch rises", "Reduce heaviness while preserving clear, balanced intensity"],
+      "common_errors": ["Avoid dragging excessive chest weight upward or squeezing for volume"],
+      "practice_components": ["Sing the rising notes lightly first, then add only enough intensity to keep the lyric clear"],
+      "safety_level": "advanced",
+      "contraindicating_evidence": ["register_conflict", "unknown_user_range"],
+      "advanced": true,
+      "fallback": "natural_delivery"
+    },
+    "head_or_falsetto_dominant": {
+      "learner_name": "Lighter head- or falsetto-dominant approach",
+      "family": "register",
+      "applicable_locations": ["upper_phrase", "target_word", "gentle_ending"],
+      "required_evidence": ["head_or_falsetto_support", "known_user_range"],
+      "minimum_duration_s": 0.15,
+      "pitch_movement": "upper_or_light",
+      "compatible_emotional_directions": ["light", "tender", "distant", "vulnerable"],
+      "execution_principles": ["Aim for a lighter audible quality with stable pitch", "Keep the onset clear unless deliberate airiness is supported"],
+      "common_errors": ["Avoid forcing heavy production upward or confusing lightness with uncontrolled breathiness"],
+      "practice_components": ["Find the phrase lightly on an easy vowel, then add the lyric without increasing weight"],
+      "safety_level": "advanced",
+      "contraindicating_evidence": ["register_conflict", "unknown_user_range"],
+      "advanced": true,
+      "fallback": "natural_delivery"
+    },
+    "belt": {
+      "learner_name": "Controlled belt",
+      "family": "register_intensity",
+      "applicable_locations": ["climactic_word", "upper_phrase", "rising_section"],
+      "required_evidence": ["active_recommendation", "high_intensity", "stable_duration", "appropriate_pitch_region", "no_register_conflict"],
+      "minimum_duration_s": 0.45,
+      "pitch_movement": "stable_or_rising",
+      "compatible_emotional_directions": ["climactic", "confident", "urgent", "defiant"],
+      "execution_principles": ["Build focused, clear intensity from a controlled onset", "Keep pitch stable and breath energy organised"],
+      "common_errors": ["Do not shout, squeeze the throat, or force heavy chest weight onto an unsuitable high pitch"],
+      "practice_components": ["Practise the target at medium intensity first, then add energy gradually without changing pitch or vowel"],
+      "safety_level": "advanced",
+      "contraindicating_evidence": ["register_conflict", "low_intensity", "unstable_duration", "unknown_user_range"],
+      "advanced": true,
+      "fallback": "clear_balanced_onset"
+    },
+    "vocal_fry": {
+      "learner_name": "Brief vocal-fry onset",
+      "family": "onset_colour",
+      "applicable_locations": ["phrase_onset", "stylistic_transition"],
+      "required_evidence": ["detected_or_selected", "brief_target"],
+      "minimum_duration_s": 0.03,
+      "pitch_movement": "immediate_transition_to_tone",
+      "compatible_emotional_directions": ["intimate", "weary", "conversational"],
+      "execution_principles": ["Use a very brief, relaxed low-intensity onset", "Move immediately into the main sung pitch"],
+      "common_errors": ["Do not sustain fry through the phrase or press for a louder creak"],
+      "practice_components": ["Touch the first vowel briefly with fry, then repeat while moving into clear tone sooner"],
+      "safety_level": "advanced",
+      "contraindicating_evidence": ["sustained_target", "high_intensity"],
+      "advanced": true,
+      "fallback": "gentle_balanced_onset"
+    },
+    "pharyngeal_tone": {
+      "learner_name": "Focused, bright tone",
+      "family": "tone_quality",
+      "applicable_locations": ["target_word", "climactic_word", "upper_phrase"],
+      "required_evidence": ["pharyngeal_detection", "moderate_intensity", "no_constriction_risk"],
+      "minimum_duration_s": 0.15,
+      "pitch_movement": "any",
+      "compatible_emotional_directions": ["focused", "urgent", "bright", "assertive"],
+      "execution_principles": ["Aim for a bright, concentrated audible quality with clear pitch", "Keep the intensity moderate and the throat comfortable"],
+      "common_errors": ["Do not deliberately squeeze or narrow the throat to create brightness"],
+      "practice_components": ["Sing the target clearly at medium intensity and add brightness without changing the vowel or adding pressure"],
+      "safety_level": "advanced",
+      "contraindicating_evidence": ["constriction_risk", "weak_detection"],
+      "advanced": true,
+      "fallback": "clear_balanced_onset"
+    }
+  }
+}

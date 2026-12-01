@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "configuration_id": "learner_guidance_v1",
+  "generation_method": "grounded_deterministic_learner_guidance",
+  "confidence_thresholds": {
+    "high": 0.8,
+    "medium": 0.6,
+    "low": 0.4
+  },
+  "short_vocalisations": [
+    "ah", "aha", "eh", "hey", "hm", "hmm", "huh", "la", "mm", "na",
+    "oh", "ooh", "uh", "whoa", "woah", "yeah"
+  ],
+  "emotion_aliases": {
+    "ambiguous": "neutral_or_ambiguous",
+    "neutral": "neutral_or_ambiguous",
+    "love": "tenderness",
+    "affection": "tenderness",
+    "uncertainty": "fear",
+    "nostalgia": "regret"
+  },
+  "emotion_arousal_rules": {
+    "sadness": {
+      "low": {
+        "intention": "restrained sadness",
+        "instruction": "Begin gently and keep the dynamics restrained."
+      },
+      "medium": {
+        "intention": "tender sadness",
+        "instruction": "Keep the line connected and let the intensity grow only slightly."
+      },
+      "high": {
+        "intention": "urgent sadness",
+        "instruction": "Use clear words and controlled intensity without pushing the volume."
+      }
+    },
+    "joy": {
+      "low": {
+        "intention": "warm contentment",
+        "instruction": "Keep the tone warm, easy, and clearly articulated."
+      },
+      "medium": {
+        "intention": "bright and warm",
+        "instruction": "Use clear diction and a naturally buoyant tone."
+      },
+      "high": {
+        "intention": "confident and energetic",
+        "instruction": "Keep the onset clear and build energy without forcing."
+      }
+    },
+    "anger": {
+      "low": {
+        "intention": "contained frustration",
+        "instruction": "Keep the consonants clear and the tone controlled."
+      },
+      "medium": {
+        "intention": "firm frustration",
+        "instruction": "Use direct diction and stable support without throat pressure."
+      },
+      "high": {
+        "intention": "controlled urgency",
+        "instruction": "Increase intensity through articulation, not a hard vocal attack."
+      }
+    },
+    "fear": {
+      "low": {
+        "intention": "uncertain and intimate",
+        "instruction": "Begin softly, keep the breath controlled, and avoid excess intensity."
+      },
+      "medium": {
+        "intention": "vulnerable uncertainty",
+        "instruction": "Keep the words close and clear while maintaining a steady pitch centre."
+      },
+      "high": {
+        "intention": "exposed uncertainty",
+        "instruction": "Use focused diction and contained energy without tightening the throat."
+      }
+    },
+    "tenderness": {
+      "low": {
+        "intention": "gentle reassurance",
+        "instruction": "Keep the tone warm and connect the words smoothly."
+      },
+      "medium": {
+        "intention": "warm and sincere",
+        "instruction": "Use smooth phrasing and clear words without excessive force."
+      },
+      "high": {
+        "intention": "open affection",
+        "instruction": "Let the phrase expand while keeping the tone supported and warm."
+      }
+    },
+    "hope": {
+      "low": {
+        "intention": "quietly hopeful",
+        "instruction": "Start with restraint and allow a little more brightness near the end."
+      },
+      "medium": {
+        "intention": "hopeful and open",
+        "instruction": "Keep the line connected and let the intensity rise gradually."
+      },
+      "high": {
+        "intention": "rising confidence",
+        "instruction": "Use a clear onset and build energy steadily without pushing."
+      }
+    },
+    "loneliness": {
+      "low": {
+        "intention": "lonely and restrained",
+        "instruction": "Keep the delivery intimate and avoid pushing the volume."
+      },
+      "medium": {
+        "intention": "lonely but reaching",
+        "instruction": "Begin inwardly, then connect the phrase toward its final word."
+      },
+      "high": {
+        "intention": "urgent longing",
+        "instruction": "Build intensity carefully while keeping the lyric clear."
+      }
+    },
+    "regret": {
+      "low": {
+        "intention": "quiet regret",
+        "instruction": "Use a gentle onset and leave space at the phrase ending."
+      },
+      "medium": {
+        "intention": "warm and nostalgic",
+        "instruction": "Keep the tone warm and connect the notes without excessive force."
+      },
+      "high": {
+        "intention": "unresolved regret",
+        "instruction": "Let the intensity grow while preserving clear words and stable pitch."
+      }
+    },
+    "confidence": {
+      "low": {
+        "intention": "calm assurance",
+        "instruction": "Keep the onset clean and the tone steady."
+      },
+      "medium": {
+        "intention": "clear confidence",
+        "instruction": "Use direct diction and stable breath support."
+      },
+      "high": {
+        "intention": "confident and energetic",
+        "instruction": "Use a clear onset and increase intensity gradually where comfortable."
+      }
+    },
+    "neutral_or_ambiguous": {
+      "low": {
+        "intention": "calm and open",
+        "instruction": "Focus on accurate pitch, clear words, and natural phrasing."
+      },
+      "medium": {
+        "intention": "open and attentive",
+        "instruction": "Keep the delivery clear and let the musical shape lead the phrase."
+      },
+      "high": {
+        "intention": "direct and energetic",
+        "instruction": "Use clear diction and controlled energy without adding extra effects."
+      }
+    }
+  },
+  "technique_display": {
+    "belt": "belt-like quality",
+    "breathy": "breathy tone",
+    "straight_tone": "straight tone",
+    "vibrato": "vibrato",
+    "vocal_fry": "vocal fry",
+    "mixed_voice": "mixed voice",
+    "falsetto": "falsetto",
+    "pharyngeal": "pharyngeal tone",
+    "glissando": "glissando"
+  },
+  "recommendation_instructions": {
+    "straight_tone": "Keep the pitch steady and easy; do not create straightness with throat tension.",
+    "vibrato": "Hold the pitch steadily first, then allow natural vibrato near the end.",
+    "delayed_vibrato": "Keep the opening steady, then allow natural vibrato during the final sustain.",
+    "breathy_tone": "Add only slight airiness while keeping the pitch and words clear.",
+    "gentle_balanced_onset": "Begin gently with coordinated breath and tone, without a hard or overly airy attack.",
+    "clear_balanced_onset": "Start the target clearly with balanced closure, never a hard throat attack.",
+    "crescendo": "Increase intensity gradually while keeping the pitch stable and the throat free.",
+    "decrescendo": "Reduce the volume gradually while maintaining breath support and pitch accuracy.",
+    "portamento_glide": "Connect the intended pitches smoothly without scooping past the destination note.",
+    "mixed_voice": "Use the suggested mixed setup only within your comfortable range and without pushing.",
+    "head_or_falsetto_dominant": "Keep the upper-register setup light and stable without forcing extra weight."
+  },
+  "recommendation_safeguards": {
+    "disabled_techniques": ["belt"],
+    "glide_techniques": ["portamento_glide"],
+    "glide_required_detected_label": "glissando",
+    "register_techniques": ["mixed_voice", "head_or_falsetto_dominant"],
+    "require_confirmed_register_evidence": true
+  },
+  "fallback": {
+    "intention": "emotion remains unclear",
+    "instruction": "Focus on accurate pitch, rhythm, lyric clarity, and natural phrasing.",
+    "why": "The available evidence is not strong enough to support a more specific coaching direction."
+  },
+  "word_limits": {
+    "emotional_intention": 6,
+    "suggested_instruction": 22,
+    "why_this_fits": 25
+  },
+  "forbidden_production_fields": [
+    "imagined_situation",
+    "simple_lyric_meaning",
+    "song_story",
+    "literary_interpretation",
+    "poetic_device"
+  ]
+}

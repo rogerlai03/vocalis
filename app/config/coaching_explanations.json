@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "configuration_id": "stage5c_coaching_explanations_v1",
+  "generation_method": "deterministic_configured_templates",
+  "template_version": "1.0.0",
+  "word_limits": {
+    "feeling": 15,
+    "image": 20,
+    "try": 25,
+    "why": 25
+  },
+  "presentation": {
+    "maximum_visible_techniques_per_phrase": 2,
+    "maximum_primary_cards_per_phrase": 2,
+    "prefer_compatible_addition_before_alternative": true
+  },
+  "nonlexical_vocalisations": {
+    "tokens": ["oh", "ah", "ooh", "oooh", "uh", "mm", "mmm", "hm", "hmm", "la", "na"],
+    "predominant_ratio": 0.75,
+    "minimum_phrase_duration_s": 0.5,
+    "minimum_note_coverage_ratio": 0.35,
+    "minimum_source_recommendation_score": 0.74
+  },
+  "feeling_templates": {
+    "sadness": "This can feel like sadness becoming difficult to hide.",
+    "joy": "This can feel like warmth opening into a brighter moment.",
+    "anger": "This can feel like pressure gathering behind the words.",
+    "fear": "This can feel like uncertainty held close to the surface.",
+    "tenderness": "This can feel like a careful, intimate admission.",
+    "hope": "This can feel like possibility beginning to break through.",
+    "loneliness": "This can feel like reaching outward without an answer.",
+    "regret": "This can feel like looking back while the feeling remains.",
+    "confidence": "This can feel like conviction settling into the line.",
+    "neutral_or_ambiguous": "This can feel emotionally open rather than fully resolved.",
+    "ambiguous": "This can feel emotionally open rather than fully resolved.",
+    "default": "This can feel like a restrained emotional turning point."
+  },
+  "image_templates": {
+    "sadness": "One possible image is watching something important slowly move out of reach.",
+    "joy": "One possible image is light entering a room as the thought becomes clear.",
+    "anger": "One possible image is holding a door shut against rising pressure.",
+    "fear": "One possible image is speaking carefully while the ground feels uncertain.",
+    "tenderness": "One possible image is sharing a private thought with someone nearby.",
+    "hope": "One possible image is seeing a path appear beyond the present difficulty.",
+    "loneliness": "One possible image is calling across an empty space and waiting.",
+    "regret": "One possible image is revisiting a choice that cannot be taken back.",
+    "confidence": "One possible image is standing still while the room turns toward you.",
+    "neutral_or_ambiguous": "One possible image is leaving the thought suspended for the listener.",
+    "ambiguous": "One possible image is leaving the thought suspended for the listener.",
+    "default": "One possible image is a feeling gradually coming into focus."
+  },
+  "nonlexical_templates": {
+    "feeling": "This can feel like a brief continuation of the surrounding emotion.",
+    "image": "One possible image is carrying the previous feeling through a wordless sound."
+  },
+  "emotion_wording": {
+    "sadness": "sad",
+    "joy": "warm",
+    "anger": "pressured",
+    "fear": "uncertain",
+    "tenderness": "tender",
+    "hope": "hopeful",
+    "loneliness": "lonely",
+    "regret": "reflective",
+    "confidence": "assured",
+    "neutral_or_ambiguous": "emotionally open",
+    "ambiguous": "emotionally open",
+    "default": "restrained"
+  },
+  "technique_instructions": {
+    "straight_tone": "Use {technique} on {target}, keeping the pitch steady before releasing naturally.",
+    "vibrato": "Use {technique} on {target}, introducing an even oscillation only after the pitch settles.",
+    "delayed_vibrato": "Use {technique} on {target}, begin steadily, then let vibrato enter near the end.",
+    "breathy_tone": "Use {technique} on {target}, keeping airflow light while preserving clear words and pitch.",
+    "gentle_balanced_onset": "Use {technique} on {target}, beginning cleanly without a hard attack or excess air.",
+    "clear_firm_onset": "Use {technique} on {target}, coordinating breath and tone for a precise entrance.",
+    "vocal_fry_onset": "Use {technique} on {target}, adding only a brief creak before the stable pitch.",
+    "crescendo": "Use {technique} on {target}, increasing intensity gradually without pushing the pitch.",
+    "decrescendo": "Use {technique} on {target}, reducing intensity gradually while keeping breath support steady.",
+    "portamento_glide": "Use {technique} on {target}, connecting the pitches smoothly without obscuring the destination note.",
+    "mixed_voice": "Use {technique} on {target}, balancing weight and brightness without forcing volume.",
+    "head_or_falsetto_dominant": "Use {technique} on {target}, keeping the upper tone light and stable.",
+    "pharyngeal_tone": "Use {technique} on {target}, adding focused brightness without throat constriction."
+  },
+  "why_templates": {
+    "sustained_note": "The {emotion} reading and {maximum_note_duration_s}-second sustained note give {technique} enough space to develop.",
+    "word_onset": "The {emotion} reading and aligned word entrance make {technique} feasible without changing the phrase timing.",
+    "dynamic_shape": "The {emotion} reading and {phrase_duration_s}-second phrase give {technique} time to shape intensity gradually.",
+    "pitch_movement": "The {emotion} reading and {pitch_range_semitones}-semitone movement give {technique} a clear musical destination.",
+    "phrase": "The {emotion} reading and {phrase_duration_s}-second voiced phrase support {technique} without altering its notes.",
+    "default": "The {emotion} reading and existing phrase timing make {technique} musically feasible here."
+  },
+  "possibility_openers": [
+    "This can feel like",
+    "One possible image is",
+    "The line may suggest"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "status": "experimental_not_production",
+  "official_source": {
+    "repository": "https://github.com/ldzhangyx/BART-fusion",
+    "commit": "6543a5457eb9bf9993a38e08de26a2e97abab6d3",
+    "checkpoint_folder": "https://drive.google.com/drive/folders/18EUUx-KT9xGJ1uq2UoOgj0X9BpngNn_T",
+    "checkpoint_file": "bart_fusion_not_negative.pt",
+    "checkpoint_drive_id": "1TJHjG1_8dtWd6rEKMexqZcU_Cq2CcfLG",
+    "checkpoint_sha256": "b65a8b967a0d6216c30a96b12c18ac37bf81e261382ceb88a28f06661403e742",
+    "licence": "MIT"
+  },
+  "paths": {
+    "source_directory": "third_party/BART-fusion/code",
+    "checkpoint": "models/bart_fusion_official/bart_fusion_not_negative.pt",
+    "bart_tokenizer": "models/bart_fusion_official/facebook-bart-base-tokenizer",
+    "output_directory": "data/evaluation/stage5e2_bart_fusion"
+  },
+  "audio": {
+    "sample_rate": 16000,
+    "duration_seconds": 15.0,
+    "channels": 1,
+    "n_fft": 512,
+    "n_mels": 128,
+    "segment": "first"
+  },
+  "lyrics": {
+    "source": "confirmed_word_alignment_lines",
+    "max_tokens": 512
+  },
+  "generation": {
+    "seed": 1707,
+    "num_beams": 5,
+    "max_length": 512,
+    "early_stopping": true,
+    "do_sample": true
+  }
+}
